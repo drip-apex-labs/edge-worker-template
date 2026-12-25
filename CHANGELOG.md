@@ -2,6 +2,88 @@
 
 Changes to the Apex Edge Worker, newest first, in Keep a Changelog format.
 
+## [1.2.40] - 2026-12-24
+
+### Added
+- The Edge Engine can safely reorder verified product cards for an explicit merchandising slate without changing the default Worker route.
+
+## [1.2.39] - 2026-12-22
+
+### Added
+- A variation switched off on a running test keeps its share of visitors without serving them: those visitors see the original page and are not counted, and every other variation keeps its visitors.
+
+## [1.2.38] - 2026-12-21
+
+### Fixed
+- Edge page requests now respect tracking refusals before assigning visitors, setting identity cookies or sharing tracking data with the origin.
+
+## [1.2.37] - 2026-12-20
+
+### Fixed
+- The page script now respects a visitor’s tracking refusal before starting analytics or forwarding a consent grant.
+
+## [1.2.36] - 2026-12-17
+
+### Added
+- The optional Guardian mode checks the current configuration before assigning a variation. The status endpoint reports a missing configuration URL when this mode is enabled.
+
+## [1.2.35] - 2026-12-10
+
+### Fixed
+- Inline tracking now follows consent refusals reported by the browser SDK and discards buffered events.
+
+## [1.2.33] - 2026-12-04
+
+### Fixed
+- Shops using consentmanager.net, JTL-Shop, CookieYes, or Didomi defer experiment delivery to the browser SDK, which reads consent from the configured provider.
+
+## [1.2.32] - 2026-12-03
+
+### Changed
+- The shared edge config type allows a host list on proxy event delivery; edge behavior is unchanged.
+
+## [1.2.31] - 2026-12-03
+
+### Changed
+- Removed the retired embed beacon from the edge configuration type; edge behavior is otherwise unchanged. (#20230)
+
+## [1.2.30] - 2026-12-02
+
+### Changed
+- Edge-proxied stores no longer run edge tests or goal handlers on cart, checkout and payment pages; those pages always come straight from the store.
+
+### Fixed
+- Cart, checkout and payment paths (including Shopify Markets locale prefixes such as `/de/cart` and the `/cart/c/` and `/checkouts/cn/` token paths) pass to the origin untouched: no edge rewrite, redirect, goal injection or config read runs there.
+- Form POSTs and every cart, checkout or payment request (such as a cart permalink) are no longer aborted at the origin fetch deadline; only other GET and HEAD requests carry it.
+
+## [1.2.29] - 2026-12-02
+
+### Changed
+- Re-apply the Worker auth cache and server-side assignment targeting (#21326, #21662) that 1.2.28 backed out; edge behavior matches 1.2.27.
+
+## [1.2.28] - 2026-12-01
+
+### Fixed
+- Back out the Coop Worker auth cache (#21662); behavior returns to 1.2.26.
+
+## [1.2.27] - 2026-11-25
+
+### Changed
+- Updated the shared assignment evaluator to support explicit server-side targeting context and defer ordered decisions when required claims are missing.
+
+## [1.2.26] - 2026-11-22
+
+### Fixed
+- Reverted the consent change of 1.2.25 (#20865): storefront consent tools no longer outrank the stored Apex cookie, because returning visitors got a new visitor id on every page. The 1.2.24 behaviour is back while the change is reworked. (#20886)
+
+## [1.2.24] - 2026-11-18
+
+### Security
+- The edge proxy builds upstream URLs from the configured origin only and rejects storefront paths starting with `//` with HTTP 400. (#20119)
+
+### Added
+- Config requests send the Edge Worker version so Apex can count which template versions are deployed. (#20119)
+
 ## [1.2.23] - 2026-11-12
 
 ### Changed
